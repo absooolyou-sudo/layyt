@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="description" content="غرفة الدردشة - يا لييت. تحدث مع من حولك في الوقت الفعلي بلحظة">
+    <title>يا لييت - الدردشة 💬</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e11d48">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="يا لييت">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="يا لييت">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&family=Changa:wght@300;400;500;600;700&family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="chat-page">
+    <div class="chat-hearts-bg" aria-hidden="true">
+        <span class="floating-heart" style="--size:14px; --left:6%;  --delay:0s;   --dur:9s;  --drift:30px;">&#10084;</span>
+        <span class="floating-heart" style="--size:20px; --left:18%; --delay:1.4s; --dur:11s; --drift:-25px;">&#10084;</span>
+        <span class="floating-heart" style="--size:26px; --left:30%; --delay:3.1s; --dur:13s; --drift:40px;">&#10084;</span>
+        <span class="floating-heart" style="--size:18px; --left:42%; --delay:0.6s; --dur:10s; --drift:-30px;">&#10084;</span>
+        <span class="floating-heart" style="--size:34px; --left:55%; --delay:2.2s; --dur:14s; --drift:35px;">&#10084;</span>
+        <span class="floating-heart" style="--size:14px; --left:68%; --delay:4s;   --dur:9s;  --drift:-20px;">&#10084;</span>
+        <span class="floating-heart" style="--size:22px; --left:80%; --delay:1.8s; --dur:12s; --drift:25px;">&#10084;</span>
+        <span class="floating-heart" style="--size:28px; --left:92%; --delay:2.6s; --dur:11s; --drift:-30px;">&#10084;</span>
+    </div>
+    <div class="chat-wrapper">
+        <div class="chat-container">
+            <header class="chat-header">
+                <a href="index.html" class="back-btn" title="العودة">⬅️</a>
+                <div class="header-info">
+                    <h2 class="header-title">يا لييت</h2>
+                    <span class="header-status">
+                        <span class="status-dot"></span>
+                        <span>متصل الآن</span>
+                    </span>
+                </div>
+                <div class="header-controls">
+                    <label class="font-switcher" for="font-select">
+                        <span class="font-switcher-label">الخط</span>
+                        <select id="font-select" class="font-select" aria-label="اختيار الخط">
+                            <option value="cairo">Cairo</option>
+                            <option value="tajawal">Tajawal</option>
+                            <option value="changa">Changa</option>
+                            <option value="elmessiri">El Messiri</option>
+                        </select>
+                    </label>
+                    <button id="search-toggle-btn" class="toolbar-btn search-toggle-btn" title="بحث داخل المحادثة">🔍</button>
+                    <div id="search-bar" class="search-bar hidden">
+                        <input id="search-input" class="search-input" type="text" placeholder="ابحث في المحادثة..." aria-label="بحث في المحادثة">
+                        <span id="search-count" class="search-count hidden">0/0</span>
+                        <button id="search-prev" class="search-nav-btn" title="السابق">⬆</button>
+                        <button id="search-next" class="search-nav-btn" title="التالي">⬇</button>
+                        <button id="search-close" class="search-nav-btn" title="إغلاق">✕</button>
+                    </div>
+                    <button id="notification-permission-btn" class="toolbar-btn notification-btn" title="تفعيل إشعارات الرسائل الجديدة" aria-label="تفعيل الإشعارات">🔔</button>
+                    <div id="notification-status-line" class="notification-status-line" aria-live="polite"></div>
+                    <div class="header-avatar">💬</div>
+                </div>
+            </header>
+
+
+
+            <div class="chat-area" id="chat-area">
+                <div class="welcome-message" id="welcome-msg">
+                    <div class="welcome-icon">💫</div>
+                    <h3>يا لييت لو نلتقي</h3>
+                    <p class="welcome-hint">جاري تحميل المحادثة...</p>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div id="reply-preview" class="reply-preview hidden">
+                    <div class="reply-content">
+                        <span id="reply-user" class="reply-user"></span>
+                        <p id="reply-text" class="reply-text"></p>
+                    </div>
+                    <button id="cancel-reply" class="cancel-reply">✕</button>
+                </div>
+
+                <div id="edit-preview" class="reply-preview edit-preview hidden">
+                    <div class="reply-content">
+                        <span class="reply-user">وضع التعديل</span>
+                        <p id="edit-text" class="reply-text"></p>
+                    </div>
+                    <button id="cancel-edit" class="cancel-reply">✕</button>
+                </div>
+
+                <div class="input-toolbar">
+                    <button id="emoji-btn" class="toolbar-btn" title="إيموجيات">😊</button>
+                    <button id="camera-btn" class="toolbar-btn" title="التقاط صورة بالكاميرا الخلفية">📷</button>
+                    <button id="attach-btn" class="toolbar-btn" title="رفع صورة أو فيديو قصير">📎</button>
+                    <button id="video-note-btn" class="toolbar-btn video-note-btn" title="ملاحظة فيديو أمامية - اضغط للتسجيل">🎥</button>
+                    <button id="nudge-btn" class="toolbar-btn" title="نكز">👉</button>
+
+                    <div id="voice-recorder-ui" class="voice-recorder-ui hidden">
+                        <span class="recording-dot"></span>
+                        <span id="recording-time">00:00</span>
+                        <span class="recording-label">جاري التسجيل الصوتي... افلت للإرسال</span>
+                    </div>
+
+                    <div id="video-recorder-ui" class="voice-recorder-ui video-recorder-ui hidden">
+                        <div class="video-recorder-visual">
+                            <svg class="video-recorder-progress-ring" viewBox="0 0 92 92" aria-hidden="true">
+                                <circle class="video-recorder-track" cx="46" cy="46" r="40"></circle>
+                                <circle id="video-progress-ring" class="video-recorder-progress" cx="46" cy="46" r="40"></circle>
+                            </svg>
+                            <video id="video-recorder-preview" class="video-recorder-preview" autoplay muted playsinline></video>
+                            <div class="video-recorder-center-badge">REC</div>
+                        </div>
+                        <div class="video-recorder-meta">
+                            <div class="video-recorder-timer-line">
+                                <span id="video-recording-time">00:00</span>
+                                <span id="video-progress-value">0 / 15ث</span>
+                            </div>
+                            <button id="stop-video-btn" class="stop-video-btn">إيقاف التسجيل ⏹️</button>
+                            <div class="video-recorder-progress-text">الحد الأقصى 15 ثانية</div>
+                        </div>
+                    </div>
+
+                    <div id="emoji-picker" class="emoji-picker hidden">
+                        <div class="emoji-grid" id="emoji-grid"></div>
+                    </div>
+
+                    <input type="file" id="camera-input" class="hidden" accept="image/*" capture="environment">
+                    <input type="file" id="file-input" class="hidden" accept="image/*,video/*">
+                </div>
+
+                <div class="input-wrapper">
+                    <textarea id="message-input" placeholder="اكتب رسالتك هنا..." autocomplete="off" maxlength="500" rows="1"></textarea>
+                    <div class="message-style-tools" aria-label="ألوان الخط">
+                        <button type="button" class="color-chip color-chip-black" data-color="#000000" title="أسود"></button>
+                        <button type="button" class="color-chip color-chip-white" data-color="#ffffff" title="أبيض"></button>
+                        <button type="button" class="color-chip color-chip-red" data-color="#ff0000" title="أحمر"></button>
+                    </div>
+                    <button id="voice-btn" class="toolbar-btn voice-btn" title="اضغط مطولًا للتسجيل ثم ارفع إصبعك للإرسال" aria-label="تسجيل صوتي">🎤</button>
+                    <button id="send-btn" class="send-btn" title="إرسال">📨</button>
+                </div>
+                <div class="input-hint">اسحب الرسالة للرد • اضغط مطولاً على رسالتك للتعديل • Enter لسطر جديد و Ctrl+Enter للإرسال</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="media-preview-modal" class="media-preview-modal hidden">
+        <div class="media-preview-card">
+            <div class="media-preview-header">
+                <h3 id="media-preview-title">مراجعة الوسائط</h3>
+                <button id="close-media-preview" class="media-preview-close">✕</button>
+            </div>
+            <div class="media-preview-body">
+                <img id="preview-image" class="preview-media hidden" alt="معاينة الصورة">
+                <video id="preview-video" class="preview-media hidden" controls playsinline></video>
+            </div>
+            <div class="media-preview-actions">
+                <button id="cancel-media-btn" class="secondary-action-btn">إلغاء</button>
+                <button id="send-media-btn" class="primary-action-btn">إرسال</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="message-action-sheet" class="action-sheet hidden">
+        <div id="action-sheet-backdrop" class="action-sheet-backdrop"></div>
+        <div class="action-sheet-panel">
+            <div class="action-sheet-header">
+                <span>خيارات الرسالة</span>
+                <button id="action-sheet-close" class="action-sheet-close">✕</button>
+            </div>
+            <div id="action-sheet-buttons" class="action-sheet-buttons"></div>
+        </div>
+    </div>
+
+    <div id="nudge-overlay" class="nudge-overlay hidden" aria-live="assertive">
+        <div class="nudge-overlay-card">
+            <div class="nudge-overlay-icon">👉</div>
+            <div class="nudge-overlay-text">وصلتك نكزة الآن</div>
+            <div class="nudge-overlay-subtext">الجهاز يهتز فورًا على الأجهزة المدعومة والمتصفح مفتوح</div>
+        </div>
+    </div>
+
+    <div id="notification-consent-modal" class="notification-consent-modal hidden" role="dialog" aria-modal="true" aria-labelledby="notification-consent-title">
+        <div class="notification-consent-card">
+            <div class="notification-consent-icon">🔔</div>
+            <h3 id="notification-consent-title">هل تريد استقبال إشعارات الرسائل؟</h3>
+            <p>يمكن لـ «يا لييت» تنبيهك عند وصول رسالة جديدة حتى عندما تكون المحادثة في الخلفية. يمكنك تغيير هذا القرار لاحقًا من إعدادات المتصفح.</p>
+            <div class="notification-consent-actions">
+                <button id="notification-consent-no" class="secondary-action-btn">ليس الآن</button>
+                <button id="notification-consent-yes" class="primary-action-btn">نعم، فعّل الإشعارات</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/emojis-data.js"></script>
+    <script type="module" src="js/chat.js"></script>
+</body>
+</html>

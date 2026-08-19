@@ -1,0 +1,12 @@
+{
+  "name": "ya-leat-chatapp",
+  "version": "2.0.0",
+  "description": "يا لييت - دردشة عربية دافئة مع مكالمات فيديو وإشعارات دفعية",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8080"
+  },
+  "dependencies": {
+    "web-push": "^3.6.6"
+  }
+}

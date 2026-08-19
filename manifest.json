@@ -1,0 +1,63 @@
+{
+  "id": "/",
+  "name": "يا لييت - دردشة عربية",
+  "short_name": "يا لييت",
+  "description": "يا لييت لو نلتقي - دردشة عربية دافئة بدون تسجيل. تحدث مع من حولك في الوقت الفعلي.",
+  "start_url": "./chat.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#2a0a0d",
+  "theme_color": "#e11d48",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": [
+    "social",
+    "communication"
+  ],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "افتح يا لييت",
+      "short_name": "يا لييت",
+      "url": "./chat.html?source=shortcut",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
